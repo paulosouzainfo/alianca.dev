@@ -73,15 +73,15 @@ a{color:var(--ink)}
     <form id="form-cadastro" novalidate>
       <label for="nome">Nome completo</label>
       <span class="ajuda">Como você gosta de ser chamado nesta conversa.</span>
-      <input type="text" id="nome" name="nome" autocomplete="name">
+      <input type="text" id="nome" name="nome" autocomplete="name" minlength="3" maxlength="120" pattern="[\p{L} .'\-]+" title="Use letras, espaços e pontuação simples">
 
       <label for="cargo">Cargo</label>
       <span class="ajuda">Um pouco do seu papel na empresa, para entendermos o seu lugar na decisão.</span>
-      <input type="text" id="cargo" name="cargo" required>
+      <input type="text" id="cargo" name="cargo" required minlength="2" maxlength="80">
 
       <label for="whatsapp">WhatsApp com DDD</label>
       <span class="ajuda">Se preferir uma conversa rápida por mensagem, é por aqui. Você decide se e quando.</span>
-      <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel">
+      <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" pattern="\(?\d{2}\)?\s?\d{4,5}-?\d{4}" title="DDD + número, por exemplo (11) 91234-5678">
 
       <div class="opcoes">
         <label>Você é o decisor sobre tecnologia?</label>
@@ -98,14 +98,14 @@ a{color:var(--ink)}
       </select>
 
       <label for="razao_social">Razão social e nome fantasia</label>
-      <input type="text" id="razao_social" name="razao_social">
+      <input type="text" id="razao_social" name="razao_social" minlength="2" maxlength="150">
 
       <label for="cnpj">CNPJ (opcional)</label>
       <span class="ajuda">Só se quiser. Serve para preparar a proposta com os dados certos.</span>
-      <input type="text" id="cnpj" name="cnpj">
+      <input type="text" id="cnpj" name="cnpj" pattern="[0-9./\-]{14,18}" title="14 dígitos, com ou sem pontuação">
 
       <label for="cidade">Cidade e estado da sede</label>
-      <input type="text" id="cidade" name="cidade">
+      <input type="text" id="cidade" name="cidade" minlength="3" maxlength="120">
 
       <label for="funcionarios">Número de funcionários</label>
       <select id="funcionarios" name="funcionarios">
