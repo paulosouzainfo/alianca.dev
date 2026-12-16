@@ -43,6 +43,7 @@ a{color:var(--ink)}
   <!-- Passo 1: e-mail e verificação anti-robô -->
   <section class="card passo ativo" id="passo-email">
     <h2>1. Seu e-mail</h2>
+    <p class="ajuda" id="aviso-rascunho" hidden>Encontramos um cadastro salvo. Confirme seu e-mail para continuar de onde parou.</p>
     <p class="ajuda">Enviamos um código de 6 dígitos para confirmar que o endereço é seu. Ele vale por 10 minutos.</p>
     <form id="form-email" novalidate>
       <label for="email">E-mail de trabalho ou pessoal</label>
@@ -70,6 +71,7 @@ a{color:var(--ink)}
   <!-- Passo 3: cadastro -->
   <section class="card passo" id="passo-cadastro">
     <h2>3. Sobre você</h2>
+    <p class="ok" id="status-cadastro" role="status"></p>
     <form id="form-cadastro" novalidate>
       <label for="nome">Nome completo</label>
       <span class="ajuda">Como você gosta de ser chamado nesta conversa.</span>
@@ -166,6 +168,8 @@ a{color:var(--ink)}
         <label><input type="checkbox" name="contato_autorizado" value="Concordo"> Aceito receber contato por WhatsApp e e-mail sobre este pedido.</label>
       </div>
 
+      <button class="btn secundario" type="button" id="btn-salvar">Salvar e continuar depois</button>
+      <p class="seguro">Guardamos o que você já escreveu e enviamos um link para o seu e-mail. O link vale por 7 dias.</p>
       <button class="btn" type="submit" id="btn-enviar">Enviar cadastro</button>
       <p class="erro" id="erro-cadastro" role="alert"></p>
       <p class="seguro">Suas respostas são enviadas diretamente para a nossa equipe. Nenhum dado é vendido.</p>
@@ -186,6 +190,15 @@ a{color:var(--ink)}
   const $ = (id) => document.getElementById(id);
   let emailAtual = "";
   let tokenCadastro = "";
+  let rascunhoTok = "";
+
+  // Link do e-mail: alianca.dev/cadastro.html#rascunho=... (o # não vai para o servidor)
+  const achado = location.hash.match(/rascunho=([A-Za-z0-9_-]{20,})/);
+  if (achado) {
+    rascunhoTok = achado[1];
+    history.replaceState(null, "", location.pathname);
+    $("aviso-rascunho").hidden = false;
+  }
 
   function mostra(id) {
     document.querySelectorAll(".passo").forEach((p) => p.classList.toggle("ativo", p.id === id));
@@ -231,16 +244,20 @@ a{color:var(--ink)}
     const { status, dados } = await post("/confirmar", { email: emailAtual, codigo: $("codigo").value.trim() });
     if (status !== 200) { $("erro-codigo").textContent = dados.erro || "Não foi possível confirmar."; return; }
     tokenCadastro = dados.token;
+    if (rascunhoTok) {
+      const r = await post("/rascunho/carregar", { token: tokenCadastro, rascunho: rascunhoTok });
+      const st = $("status-cadastro");
+      if (r.status === 200) { preencher($("form-cadastro"), r.dados.respostas || {}); st.className = "ok"; st.textContent = "Continuamos do ponto em que você parou."; }
+      else { st.className = "erro"; st.textContent = "Não encontramos o cadastro salvo. Pode começar de novo."; }
+      rascunhoTok = "";
+    }
     mostra("passo-cadastro");
   });
 
-  $("form-cadastro").addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    $("erro-cadastro").textContent = "";
-    const f = ev.target;
+  function coletar(f) {
     const respostas = {};
     for (const el of f.elements) {
-      if (!el.name || el.type === "submit") continue;
+      if (!el.name || el.type === "submit" || el.type === "button") continue;
       if (el.type === "radio") { if (el.checked) respostas[el.name] = el.value; continue; }
       if (el.type === "checkbox") {
         if (!el.checked) continue;
@@ -249,12 +266,44 @@ a{color:var(--ink)}
       }
       if (el.value.trim() !== "") respostas[el.name] = el.value.trim();
     }
+    return respostas;
+  }
+
+  function preencher(f, respostas) {
+    for (const el of f.elements) {
+      if (!el.name) continue;
+      const v = respostas[el.name];
+      if (el.type === "radio") el.checked = v === el.value;
+      else if (el.type === "checkbox") el.checked = Array.isArray(v) ? v.includes(el.value) : v === el.value;
+      else if (typeof v === "string") el.value = v;
+    }
+  }
+
+  $("btn-salvar").addEventListener("click", async () => {
+    const status = $("status-cadastro");
+    status.className = "ok";
+    status.textContent = "";
+    const btn = $("btn-salvar");
+    btn.disabled = true;
+    const { status: code, dados } = await post("/rascunho/salvar", { token: tokenCadastro, respostas: coletar($("form-cadastro")) });
+    btn.disabled = false;
+    if (code === 200) { status.textContent = "Pronto. Enviamos um link para o seu e-mail. Ele vale por 7 dias."; return; }
+    if (code === 401) { mostra("passo-email"); $("erro-email").textContent = "Sua confirmação expirou. Confirme o e-mail de novo para continuar."; return; }
+    status.className = "erro";
+    status.textContent = dados.erro || "Não foi possível salvar agora. Tente de novo.";
+  });
+
+  $("form-cadastro").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("erro-cadastro").textContent = "";
+    const f = ev.target;
+    const respostas = coletar(f);
     const btn = $("btn-enviar");
     btn.disabled = true;
     const { status, dados } = await post("/cadastro", { token: tokenCadastro, respostas });
     btn.disabled = false;
     if (status === 200) { mostra("passo-fim"); return; }
-    if (status === 401) { mostra("passo-email"); $("erro-email").textContent = "Sua confirmação expirou. Confirme o e-mail de novo para continuar: suas respostas não se perdem."; return; }
+    if (status === 401) { mostra("passo-email"); $("erro-email").textContent = "Sua confirmação expirou. Confirme o e-mail de novo para continuar."; return; }
     $("erro-cadastro").textContent = dados.erro || "Não foi possível enviar agora. Tente de novo.";
   });
 })();
