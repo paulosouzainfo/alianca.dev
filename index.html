@@ -169,9 +169,10 @@ section{padding:48px 18px;scroll-margin-top:60px}
 
 <section id="simulador">
   <h2>Quanto você investe</h2>
+  <p class="note"><strong>Este simulador é apenas um exemplo.</strong> Ele começa no menor valor de implantação que abate pelo menos R$ 1.000 por mês, a manutenção mínima, com a entrada escolhida.</p>
   <div class="sim">
     <div class="ctrl">
-      <label>Valor da implantação<output id="o-imp"></output><input id="imp" type="range" min="10000" max="100000" step="1000" value="20000"></label>
+      <label>Valor da implantação<output id="o-imp"></output><input id="imp" type="range" min="20000" max="100000" step="1000" value="20000"></label>
       <label>Entrada (referência 40%)<output id="o-ent"></output><input id="ent" type="range" min="30" max="50" step="1" value="40"></label>
       <label>Saída no mês<output id="o-mes"></output><input id="mes" type="range" min="0" max="12" step="1" value="5"></label>
     </div>
@@ -182,7 +183,7 @@ section{padding:48px 18px;scroll-margin-top:60px}
     </div>
     <svg id="chart" viewBox="0 0 700 260" role="img" aria-label="Saldo que falta pagar do nosso investimento, mês a mês"></svg>
   </div>
-  <p class="note">Valores ilustrativos. A implantação, a entrada e o prazo da sua empresa constam na proposta.</p>
+  <p class="note">Exemplo ilustrativo, não é proposta nem orçamento. A implantação, a entrada e o prazo da sua empresa constam na proposta.</p>
   <div class="wide"><table><thead><tr><th>Cenário</th><th>Implantação</th><th>Entrada</th><th>Nosso investimento</th><th>Abatido por mês</th></tr></thead><tbody id="cen"></tbody></table></div>
 </section>
 
@@ -243,9 +244,14 @@ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFr
 const MESES=12;
 function plano(imp,entPct){const entrada=imp*entPct/100;return{entrada,nosso:imp-entrada,abat:(imp-entrada)/MESES}}
 function falta(nosso,abat,m){return Math.max(0,nosso-abat*m)}
+// Início mínimo: abatimento mensal de pelo menos R$ 1.000 (manutenção mínima).
+const MANUT_MIN=1000;
+function minImp(entPct){return Math.ceil(MESES*MANUT_MIN/(1-entPct/100)/1000)*1000}
 
 function render(){
-  const imp=+$('imp').value,ent=+$('ent').value,m=+$('mes').value;
+  const ent=+$('ent').value,m=+$('mes').value,mn=minImp(ent);
+  $('imp').min=mn;if(+$('imp').value<mn)$('imp').value=mn;
+  const imp=+$('imp').value;
   const r=plano(imp,ent);
   $('o-imp').textContent=brl(imp);$('o-ent').textContent=ent+'%';$('o-mes').textContent=m===0?'Agora':'Mês '+m;
   $('entrada').textContent=brl(r.entrada);
@@ -258,7 +264,7 @@ function render(){
   g+=`<line x1="60" x2="680" y1="${Y(r.nosso)}" y2="${Y(r.nosso)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="4" y="${Y(r.nosso)+4}">Nosso</text><text x="680" y="${Y(r.nosso)-6}" text-anchor="end">${brl(r.nosso)}</text>`;
   [0,3,6,9,12].forEach(k=>g+=`<text x="${X(k)}" y="246" text-anchor="middle">${k===0?'Agora':'mês '+k}</text>`);
   $('chart').innerHTML=g+`<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="${X(m)}" cy="${Y(falta(r.nosso,r.abat,m))}" r="7" fill="var(--ink)"/>`;
-  $('cen').innerHTML=[['Projeto pequeno',10000],['Projeto médio',20000],['Projeto grande',60000]].map(([n,v])=>{const q=plano(v,ent);return `<tr><td>${n}</td><td>${brl(v)}</td><td>${brl(q.entrada)}</td><td>${brl(q.nosso)}</td><td>${brl(q.abat)}</td></tr>`}).join('');
+  $('cen').innerHTML=[['Projeto inicial',20000],['Projeto médio',40000],['Projeto grande',80000]].map(([n,v])=>{const q=plano(v,ent);return `<tr><td>${n}</td><td>${brl(v)}</td><td>${brl(q.entrada)}</td><td>${brl(q.nosso)}</td><td>${brl(q.abat)}</td></tr>`}).join('');
 }
 ['imp','ent','mes'].forEach(i=>$(i).addEventListener('input',render));
 render();
