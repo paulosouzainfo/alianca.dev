@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta de ativos digitais</title>
+<meta name="claude:search" content="Página comercial sobre criação e licenciamento de software com mensalidade em piso, percentual e teto. Tem capítulos navegáveis, detalhes expansíveis e um simulador interativo de mensalidade.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: índice fixo à esquerda + capítulos em sequência; assinatura: a curva piso → percentual → teto */
+:root{color-scheme:light;--bg:#f1f4f5;--surface:#fff;--ink:#0d2b33;--mute:#546b72;--line:#d3dde0;--accent:#e4572e;--deep:#0d2b33;--on-deep:#eef6f6;
+--display:'Archivo',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#081a1f;--surface:#0f262d;--ink:#e6f0f1;--mute:#93abb1;--line:#21404a;--accent:#ff7a52;--deep:#123640}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#081a1f;--surface:#0f262d;--ink:#e6f0f1;--mute:#93abb1;--line:#21404a;--accent:#ff7a52;--deep:#123640}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);padding-bottom:84px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6vw,4.6rem);font-stretch:122%;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-stretch:115%;font-weight:750}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 20px;border-right:1px solid var(--line)}
+.brand{font-family:var(--display);font-stretch:125%;font-weight:800;margin-bottom:22px}
+nav ol{list-style:none;margin:0;padding:0}
+nav a{display:block;text-decoration:none;padding:7px 10px;border-left:3px solid transparent;color:var(--mute);font-size:.95rem}
+nav a[aria-current]{border-color:var(--accent);color:var(--ink);font-weight:600}
+main{min-width:0}
+section{padding:72px clamp(20px,5vw,64px);border-bottom:1px solid var(--line);scroll-margin-top:0;display:flex;flex-direction:column;gap:28px}
+.lead{font-size:1.18rem;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:600 1rem var(--body);padding:12px 20px;border:2px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;border-radius:4px;cursor:pointer}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#1b0b05}
+.floors{display:grid;gap:4px;margin-top:8px}
+.floors a{text-decoration:none;padding:18px 22px;background:var(--deep);color:var(--on-deep);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.floors a:nth-child(1){margin:0 0 0 24%;background:var(--accent);color:#1b0b05}
+.floors a:nth-child(2){margin:0 0 0 12%}
+.floors b{font-family:var(--display);font-stretch:120%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid>*{background:var(--surface);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:8px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:12px;padding:0 0 10px}
+.steps li::before{content:counter(s);font:800 2rem/1.3 var(--display);font-stretch:125%;color:var(--accent)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 18px}
+summary{cursor:pointer;padding:14px 0;font-weight:600}
+details>div{padding:0 0 16px;color:var(--mute);display:flex;flex-direction:column;gap:10px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.sim{background:var(--surface);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:20px}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.ctrl label{display:block;color:var(--mute);font-size:.92rem}
+.ctrl output{display:block;font:700 1.4rem var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.result{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:end;border-top:1px solid var(--line);padding-top:18px}
+.result strong{font:800 clamp(2.4rem,6vw,3.8rem)/1 var(--display);font-stretch:120%;font-variant-numeric:tabular-nums}
+.chip{background:var(--deep);color:var(--on-deep);padding:4px 12px;border-radius:99px;font-size:.9rem;font-weight:600}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mute);font:13px var(--body)}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:460px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td+td{white-space:nowrap}
+.note{font-size:.9rem;color:var(--mute)}
+.pager{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px;align-items:center}
+.pager button{font:600 .95rem var(--body);padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+#pos{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--mute);padding:0 6px}
+@media (max-width:820px){
+.shell{display:block}
+nav{position:sticky;height:auto;z-index:2;background:var(--bg);padding:10px 16px;border-right:0;border-bottom:1px solid var(--line)}
+.brand{display:none}
+nav ol{display:flex;gap:4px;overflow-x:auto;white-space:nowrap}
+nav a{border-left:0;border-bottom:3px solid transparent}
+section{padding:48px 18px;scroll-margin-top:60px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Capítulos">
+  <div class="brand">PauloSouza.info</div>
+  <ol id="menu">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#problema">O seu cenário</a></li>
+    <li><a href="#solucao">O que entregamos</a></li>
+    <li><a href="#jornada">Como trabalhamos</a></li>
+    <li><a href="#investimento">Investimento</a></li>
+    <li><a href="#simulador">Simulador</a></li>
+    <li><a href="#transparencia">Transparência</a></li>
+    <li><a href="#piloto">Como começa</a></li>
+    <li><a href="#perguntas">Perguntas</a></li>
+    <li><a href="#proximo">Próximo passo</a></li>
+  </ol>
+</nav>
+<main>
+
+<section id="inicio">
+  <h1>Seu software, com custo que acompanha o seu negócio.</h1>
+  <p class="lead">Criamos, mantemos e licenciamos a solução digital da sua empresa. Você paga uma entrada, nós investimos o restante com você, e a mensalidade fica entre um mínimo e um máximo combinados.</p>
+  <div class="btns"><a class="btn go" href="#simulador">Simular minha mensalidade</a><a class="btn" href="#jornada">Ver como trabalhamos</a></div>
+  <div class="floors" aria-label="As três camadas">
+    <a href="#c-teto"><b>Teto</b><span>o máximo que você paga</span></a>
+    <a href="#c-pct"><b>Percentual</b><span>acompanha o seu faturamento</span></a>
+    <a href="#c-piso"><b>Piso</b><span>mantém a solução no ar</span></a>
+  </div>
+</section>
+
+<section id="problema">
+  <h2>Ter software próprio costuma travar em três pontos</h2>
+  <div class="grid">
+    <div><h3>Investimento alto de saída</h3><p>Construir sob medida imobiliza caixa antes de a solução provar que funciona.</p><a href="#investimento">Como cobramos</a></div>
+    <div><h3>Projeto entregue e abandonado</h3><p>Sem manutenção, o sistema envelhece e cada ajuste vira um novo orçamento.</p><a href="#solucao">O que fica por nossa conta</a></div>
+    <div><h3>Fornecedor sem interesse no resultado</h3><p>Quem cobra por hora ganha o mesmo se o seu negócio crescer ou não.</p><a href="#c-pct">Onde entra o nosso interesse</a></div>
+  </div>
+</section>
+
+<section id="solucao">
+  <h2>O que entregamos</h2>
+  <p class="lead">Entendemos o seu problema, construímos a solução e damos continuidade a ela: plataformas, sistemas, automações e soluções com inteligência artificial.</p>
+  <div class="grid">
+    <div><h3>Criação</h3><p>Desenho e construção da solução para o seu processo.</p></div>
+    <div><h3>Operação</h3><p>Hospedagem, banco de dados, armazenamento e backup.</p></div>
+    <div><h3>Continuidade</h3><p>Manutenção essencial, segurança, monitoramento e suporte básico.</p></div>
+  </div>
+  <div class="stack">
+    <details><summary>O que está incluído na mensalidade</summary><div><p>Servidores e monitoramento, backup e atualizações de segurança, suporte básico e manutenção essencial, banco de dados, disco e uso padrão de inteligência artificial.</p></div></details>
+    <details><summary>O que é orçado à parte</summary><div><p>Novas funcionalidades e customizações, integrações adicionais, suporte com SLA diferenciado e uso de inteligência artificial acima do limite acordado.</p></div></details>
+  </div>
+</section>
+
+<section id="jornada">
+  <h2>Como trabalhamos</h2>
+  <ol class="steps">
+    <li><div><h3>Diagnóstico</h3><p>Entendemos a dor, o processo e o faturamento da unidade que vai usar a solução.</p></div></li>
+    <li><div><h3>Proposta</h3><p>Você recebe fases com datas e critérios de entrega, valor da implantação, entrada, percentual e teto.</p></div></li>
+    <li><div><h3>Construção e publicação</h3><p>Cada fase é entregue para você testar em 5 dias úteis e registrada em um termo de aceite. Sem resposta após um lembrete, a fase é considerada aceita.</p></div></li>
+    <li><div><h3>Operação e evolução</h3><p>Mantemos tudo funcionando e revisamos percentual e teto uma vez por ano.</p></div></li>
+  </ol>
+</section>
+
+<section id="investimento">
+  <h2>Três camadas, uma conta só</h2>
+  <p class="lead">A cada mês você paga o maior valor entre o piso e o percentual, nunca acima do teto.</p>
+  <div class="stack">
+    <details id="c-piso" open><summary>Piso: R$ 1.000 por mês</summary><div><p>Cobre a operação da solução. Vale quando o percentual do mês fica abaixo desse valor. É corrigido uma vez por ano pelo IPCA.</p></div></details>
+    <details id="c-pct"><summary>Percentual: sobre o faturamento bruto</summary><div><p>No piloto, entre 5% e 10%, definido pelo tipo de solução, complexidade, manutenção e porte da empresa. A base é a receita bruta da unidade, canal ou produto atendido, descrita em anexo do contrato. Quando não é possível separar essa receita, combinamos um valor fixo.</p></div></details>
+    <details id="c-teto"><summary>Teto: valor máximo definido em contrato</summary><div><p>Quando o percentual passa do teto, você paga apenas o teto. Se o faturamento cair, o percentual volta a valer. O teto é reajustado anualmente e pode ter degraus ligados a marcos de crescimento.</p></div></details>
+  </div>
+  <p class="note">A mensalidade é separada da implantação. Veja <a href="#piloto">como começa</a>.</p>
+</section>
+
+<section id="simulador">
+  <h2>Quanto você pagaria</h2>
+  <div class="sim">
+    <div class="ctrl">
+      <label>Faturamento bruto mensal<output id="o-base"></output><input id="base" type="range" min="0" max="200000" step="1000" value="30000"></label>
+      <label>Percentual<output id="o-pct"></output><input id="pct" type="range" min="5" max="10" step="0.5" value="8"></label>
+      <label>Teto<output id="o-cap"></output><input id="cap" type="range" min="4000" max="20000" step="500" value="8000"></label>
+    </div>
+    <div class="result" aria-live="polite">
+      <div><div class="note">Mensalidade</div><strong id="fee"></strong></div>
+      <div><span class="chip" id="regime"></span><p class="note" id="eff"></p></div>
+    </div>
+    <svg id="chart" viewBox="0 0 700 260" role="img" aria-label="Curva da mensalidade conforme o faturamento"></svg>
+  </div>
+  <p class="note">Valores ilustrativos. O percentual e o teto da sua empresa constam na proposta.</p>
+  <div class="wide"><table><thead><tr><th>Cenário</th><th>Faturamento</th><th>Mensalidade</th><th>Peso no faturamento</th></tr></thead><tbody id="cen"></tbody></table></div>
+</section>
+
+<section id="transparencia">
+  <h2>Você sabe o que é medido</h2>
+  <div class="grid">
+    <div><h3>O que você envia</h3><p>A receita bruta do mês na área atendida, em relatório do seu ERP ou declaração do contador.</p></div>
+    <div><h3>Quando</h3><p>Até o 10º dia útil do mês seguinte.</p></div>
+    <div><h3>Como conferimos</h3><p>Comparação com notas fiscais ou declaração assinada, quando necessário.</p></div>
+  </div>
+  <details><summary>E se o relatório atrasar?</summary><div><p>Cobramos pela média dos 3 últimos meses (antes disso, o teto) e acertamos a diferença quando o relatório chegar.</p></div></details>
+</section>
+
+<section id="piloto">
+  <h2>Como começa: o risco dividido às claras</h2>
+  <p class="lead">A proposta declara quanto custa construir a sua solução. Você paga uma parte para começar e nós investimos o restante.</p>
+  <div class="grid">
+    <div><h3>Entrada</h3><p>Referência de 40% da implantação, paga na assinatura e negociável. Cobre o diagnóstico e a primeira fase.</p></div>
+    <div><h3>Nosso investimento</h3><p>O restante é abatido em 12 meses, sem cobrança, enquanto você permanecer conosco.</p></div>
+    <div><h3>Compromisso</h3><p>90 dias a partir da primeira publicação aceita. A saída pede aviso de 30 dias por escrito.</p></div>
+  </div>
+  <div class="wide"><table><thead><tr><th>Exemplo ilustrativo</th><th>Valor</th></tr></thead><tbody>
+    <tr><td>Implantação</td><td>R$ 20.000</td></tr>
+    <tr><td>Entrada (40%)</td><td>R$ 8.000</td></tr>
+    <tr><td>Investimento nosso, abatido em R$ 1.000 por mês</td><td>R$ 12.000</td></tr>
+    <tr><td>Se você decidir sair no 5º mês de mensalidade, paga o que falta</td><td>R$ 7.000</td></tr>
+  </tbody></table></div>
+  <details><summary>E se vocês não entregarem uma fase?</summary><div><p>Temos 15 dias para corrigir. Se a fase não for entregue por falha nossa, o valor dela é devolvido. Fase aceita não é devolvida.</p></div></details>
+</section>
+
+<section id="perguntas">
+  <h2>Perguntas que todo cliente faz</h2>
+  <div class="stack">
+    <details><summary>Vocês viram sócios da minha empresa?</summary><div><p>Neste contrato não há sociedade. Se a solução der certo e você quiser levá-la a outras empresas, podemos negociar um novo negócio em conjunto, em contrato separado. Você conversa primeiro conosco por 60 dias, sem obrigação de fechar.</p></div></details>
+    <details><summary>De quem é o software?</summary><div><p>Seus dados, marca e conteúdo são seus. Os componentes reutilizáveis são nossos e ficam licenciados para você. Na saída, os dados são exportados em formato aberto em até 15 dias e nunca são retidos. Exclusividade é negociada à parte.</p></div></details>
+    <details><summary>Se eu crescer muito, pago cada vez mais?</summary><div><p>Só até o teto. <a href="#simulador">Veja no simulador</a>.</p></div></details>
+    <details><summary>Como prever o valor do mês?</summary><div><p>Ele fica sempre entre o piso e o teto, e é calculado sobre um número que você já apura.</p></div></details>
+  </div>
+</section>
+
+<section id="proximo">
+  <h2>Vamos olhar o seu caso</h2>
+  <p class="lead">Uma conversa de diagnóstico para entender o problema e simular os números da sua empresa.</p>
+  <p><strong>Paulo Souza</strong> · <a href="https://wa.me/5521998139862">WhatsApp +55 21 99813-9862</a> · <a href="mailto:web@paulosouza.info">web@paulosouza.info</a> · <a href="https://paulosouza.info">paulosouza.info</a></p>
+  <div class="btns"><a class="btn" href="#inicio">Voltar ao início</a></div>
+</section>
+</main>
+</div>
+
+<div class="pager">
+  <button id="prev" type="button">Anterior</button><span id="pos"></span><button id="next" type="button">Próximo</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const fee=(b,p,c)=>Math.min(c,Math.max(1000,b*p/100));
+
+function render(){
+  const b=+$('base').value,p=+$('pct').value,c=+$('cap').value,f=fee(b,p,c);
+  $('o-base').textContent=brl(b);$('o-pct').textContent=p.toLocaleString('pt-BR')+'%';$('o-cap').textContent=brl(c);
+  $('fee').textContent=brl(f);
+  $('regime').textContent=f>=c?'No teto':b*p/100>1000?'No percentual':'No piso';
+  $('eff').textContent=b?(f/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% do faturamento':'Sem faturamento, vale o piso';
+  const X=v=>60+v/200000*620,max=c*1.2,Y=v=>220-v/max*200;
+  const pts=[0,Math.min(200000,100000/p),Math.min(200000,c*100/p),200000].map(v=>X(v)+','+Y(fee(v,p,c))).join(' ');
+  let g='';
+  [['Piso',1000],['Teto',c]].forEach(([n,v])=>g+=`<line x1="60" x2="680" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="4" y="${Y(v)+4}">${n}</text><text x="680" y="${Y(v)-6}" text-anchor="end">${brl(v)}</text>`);
+  [0,50000,100000,150000,200000].forEach(v=>g+=`<text x="${X(v)}" y="246" text-anchor="middle">${v/1000} mil</text>`);
+  $('chart').innerHTML=g+`<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="${X(b)}" cy="${Y(f)}" r="7" fill="var(--ink)"/>`;
+  $('cen').innerHTML=[['Conservador',8000],['Moderado',30000],['Acelerado',120000]].map(([n,v])=>`<tr><td>${n}</td><td>${brl(v)}</td><td>${brl(fee(v,p,c))}</td><td>${(fee(v,p,c)/v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</td></tr>`).join('');
+}
+['base','pct','cap'].forEach(i=>$(i).addEventListener('input',render));
+render();
+
+const secs=[...document.querySelectorAll('main>section')],links=[...document.querySelectorAll('#menu a')];
+let cur=0;
+function sync(){
+  let i=0;secs.forEach((s,n)=>{if(s.getBoundingClientRect().top<=innerHeight*.35)i=n});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;
+  cur=i;
+  links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  if(innerWidth<=820){const m=$('menu'),a=links[i];m.scrollLeft=a.offsetLeft-m.offsetLeft-40}
+  $('pos').textContent=(i+1)+' / '+secs.length;
+  $('prev').disabled=i===0;$('next').disabled=i===secs.length-1;
+}
+const go=n=>secs[Math.max(0,Math.min(secs.length-1,n))].scrollIntoView();
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{
+  if(e.target.matches('input')||e.metaKey||e.altKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}
+  if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}
+});
+// links para um detalhe abrem o item
+function openHash(){const el=location.hash&&$(location.hash.slice(1));if(el&&el.tagName==='DETAILS')el.open=true}
+addEventListener('hashchange',openHash);openHash();
+addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
+</script>
+</body>
+</html>
