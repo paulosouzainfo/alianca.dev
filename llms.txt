@@ -9,6 +9,8 @@ Informação geral para divulgação. Não é proposta, orçamento nem aconselha
 - [Página inicial](https://alianca.dev/): apresentação, como trabalhamos, simulador de investimento e cadastro.
 - [Perguntas frequentes e regras de cálculo](https://alianca.dev/faq.html): respostas sobre a mensalidade, a entrada, o abatimento, a saída e o software.
 
+- [Aviso de privacidade](https://alianca.dev/privacidade.html): como os dados do cadastro são tratados, conforme a LGPD.
+
 ## Modelo de cobrança (resumo)
 
 - Piso: R$ 1.000 por mês. Vale quando o percentual do mês fica abaixo desse valor.
