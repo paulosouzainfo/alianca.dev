@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proposta de ativos digitais</title>
-<meta name="claude:search" content="Página comercial sobre criação e licenciamento de software com mensalidade em piso, percentual e teto. Tem capítulos navegáveis, detalhes expansíveis e um simulador interativo de mensalidade.">
+<meta name="claude:search" content="Página comercial sobre criação e licenciamento de software com mensalidade em piso, percentual e teto. Tem capítulos navegáveis, detalhes expansíveis e um simulador interativo de investimento.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* layout: índice fixo à esquerda + capítulos em sequência; assinatura: a curva piso → percentual → teto */
@@ -100,7 +100,7 @@ section{padding:48px 18px;scroll-margin-top:60px}
 <section id="inicio">
   <h1>Seu software, com custo que acompanha o seu negócio.</h1>
   <p class="lead">Criamos, mantemos e licenciamos a solução digital da sua empresa. Você paga uma entrada, nós investimos o restante com você, e a mensalidade fica entre um mínimo e um máximo combinados.</p>
-  <div class="btns"><a class="btn go" href="#simulador">Simular minha mensalidade</a><a class="btn" href="#jornada">Ver como trabalhamos</a></div>
+  <div class="btns"><a class="btn go" href="#simulador">Simular meu investimento</a><a class="btn" href="#jornada">Ver como trabalhamos</a></div>
   <div class="floors" aria-label="As três camadas">
     <a href="#c-teto"><b>Teto</b><span>o máximo que você paga</span></a>
     <a href="#c-pct"><b>Percentual</b><span>acompanha o seu faturamento</span></a>
@@ -153,21 +153,22 @@ section{padding:48px 18px;scroll-margin-top:60px}
 </section>
 
 <section id="simulador">
-  <h2>Quanto você pagaria</h2>
+  <h2>Quanto você investe</h2>
   <div class="sim">
     <div class="ctrl">
-      <label>Faturamento bruto mensal<output id="o-base"></output><input id="base" type="range" min="0" max="200000" step="1000" value="30000"></label>
-      <label>Percentual<output id="o-pct"></output><input id="pct" type="range" min="5" max="10" step="0.5" value="8"></label>
-      <label>Teto<output id="o-cap"></output><input id="cap" type="range" min="4000" max="20000" step="500" value="8000"></label>
+      <label>Valor da implantação<output id="o-imp"></output><input id="imp" type="range" min="10000" max="100000" step="1000" value="20000"></label>
+      <label>Entrada (referência 40%)<output id="o-ent"></output><input id="ent" type="range" min="30" max="50" step="1" value="40"></label>
+      <label>Saída no mês<output id="o-mes"></output><input id="mes" type="range" min="0" max="12" step="1" value="5"></label>
     </div>
     <div class="result" aria-live="polite">
-      <div><div class="note">Mensalidade</div><strong id="fee"></strong></div>
-      <div><span class="chip" id="regime"></span><p class="note" id="eff"></p></div>
+      <div><div class="note">Entrada na assinatura</div><strong id="entrada"></strong></div>
+      <div><div class="note">Nosso investimento</div><strong id="nosso"></strong></div>
+      <div><span class="chip" id="abat"></span><p class="note" id="falta"></p></div>
     </div>
-    <svg id="chart" viewBox="0 0 700 260" role="img" aria-label="Curva da mensalidade conforme o faturamento"></svg>
+    <svg id="chart" viewBox="0 0 700 260" role="img" aria-label="Saldo que falta pagar do nosso investimento, mês a mês"></svg>
   </div>
-  <p class="note">Valores ilustrativos. O percentual e o teto da sua empresa constam na proposta.</p>
-  <div class="wide"><table><thead><tr><th>Cenário</th><th>Faturamento</th><th>Mensalidade</th><th>Peso no faturamento</th></tr></thead><tbody id="cen"></tbody></table></div>
+  <p class="note">Valores ilustrativos. A implantação, a entrada e o prazo da sua empresa constam na proposta.</p>
+  <div class="wide"><table><thead><tr><th>Cenário</th><th>Implantação</th><th>Entrada</th><th>Nosso investimento</th><th>Abatido por mês</th></tr></thead><tbody id="cen"></tbody></table></div>
 </section>
 
 <section id="transparencia">
@@ -202,7 +203,7 @@ section{padding:48px 18px;scroll-margin-top:60px}
   <div class="stack">
     <details><summary>Vocês viram sócios da minha empresa?</summary><div><p>Neste contrato não há sociedade. Se a solução der certo e você quiser levá-la a outras empresas, podemos negociar um novo negócio em conjunto, em contrato separado. Você conversa primeiro conosco por 60 dias, sem obrigação de fechar.</p></div></details>
     <details><summary>De quem é o software?</summary><div><p>Seus dados, marca e conteúdo são seus. Os componentes reutilizáveis são nossos e ficam licenciados para você. Na saída, os dados são exportados em formato aberto em até 15 dias e nunca são retidos. Exclusividade é negociada à parte.</p></div></details>
-    <details><summary>Se eu crescer muito, pago cada vez mais?</summary><div><p>Só até o teto. <a href="#simulador">Veja no simulador</a>.</p></div></details>
+    <details><summary>Se eu crescer muito, pago cada vez mais?</summary><div><p>Só até o teto, definido em contrato.</p></div></details>
     <details><summary>Como prever o valor do mês?</summary><div><p>Ele fica sempre entre o piso e o teto, e é calculado sobre um número que você já apura.</p></div></details>
   </div>
 </section>
@@ -223,23 +224,28 @@ section{padding:48px 18px;scroll-margin-top:60px}
 <script>
 const $=id=>document.getElementById(id);
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-const fee=(b,p,c)=>Math.min(c,Math.max(1000,b*p/100));
+// Regra do piloto: entrada = % da implantação; o restante é nosso investimento, abatido em 12 meses.
+const MESES=12;
+function plano(imp,entPct){const entrada=imp*entPct/100;return{entrada,nosso:imp-entrada,abat:(imp-entrada)/MESES}}
+function falta(nosso,abat,m){return Math.max(0,nosso-abat*m)}
 
 function render(){
-  const b=+$('base').value,p=+$('pct').value,c=+$('cap').value,f=fee(b,p,c);
-  $('o-base').textContent=brl(b);$('o-pct').textContent=p.toLocaleString('pt-BR')+'%';$('o-cap').textContent=brl(c);
-  $('fee').textContent=brl(f);
-  $('regime').textContent=f>=c?'No teto':b*p/100>1000?'No percentual':'No piso';
-  $('eff').textContent=b?(f/b*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% do faturamento':'Sem faturamento, vale o piso';
-  const X=v=>60+v/200000*620,max=c*1.2,Y=v=>220-v/max*200;
-  const pts=[0,Math.min(200000,100000/p),Math.min(200000,c*100/p),200000].map(v=>X(v)+','+Y(fee(v,p,c))).join(' ');
+  const imp=+$('imp').value,ent=+$('ent').value,m=+$('mes').value;
+  const r=plano(imp,ent);
+  $('o-imp').textContent=brl(imp);$('o-ent').textContent=ent+'%';$('o-mes').textContent=m===0?'Agora':'Mês '+m;
+  $('entrada').textContent=brl(r.entrada);
+  $('nosso').textContent=brl(r.nosso);
+  $('abat').textContent='Abatido em '+brl(r.abat)+' por mês';
+  $('falta').textContent=m===0?'Sem abatimento: o valor inteiro do nosso investimento fica em aberto.':m>=MESES?'Investimento quitado pelo abatimento.':'Se você sair no mês '+m+', paga '+brl(falta(r.nosso,r.abat,m))+'.';
+  const X=k=>60+k/MESES*620,Y=v=>220-v/Math.max(r.nosso,1)*200;
+  const pts=[...Array(MESES+1).keys()].map(k=>X(k)+','+Y(falta(r.nosso,r.abat,k))).join(' ');
   let g='';
-  [['Piso',1000],['Teto',c]].forEach(([n,v])=>g+=`<line x1="60" x2="680" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="4" y="${Y(v)+4}">${n}</text><text x="680" y="${Y(v)-6}" text-anchor="end">${brl(v)}</text>`);
-  [0,50000,100000,150000,200000].forEach(v=>g+=`<text x="${X(v)}" y="246" text-anchor="middle">${v/1000} mil</text>`);
-  $('chart').innerHTML=g+`<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="${X(b)}" cy="${Y(f)}" r="7" fill="var(--ink)"/>`;
-  $('cen').innerHTML=[['Conservador',8000],['Moderado',30000],['Acelerado',120000]].map(([n,v])=>`<tr><td>${n}</td><td>${brl(v)}</td><td>${brl(fee(v,p,c))}</td><td>${(fee(v,p,c)/v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}%</td></tr>`).join('');
+  g+=`<line x1="60" x2="680" y1="${Y(r.nosso)}" y2="${Y(r.nosso)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="4" y="${Y(r.nosso)+4}">Nosso</text><text x="680" y="${Y(r.nosso)-6}" text-anchor="end">${brl(r.nosso)}</text>`;
+  [0,3,6,9,12].forEach(k=>g+=`<text x="${X(k)}" y="246" text-anchor="middle">${k===0?'Agora':'mês '+k}</text>`);
+  $('chart').innerHTML=g+`<polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="${X(m)}" cy="${Y(falta(r.nosso,r.abat,m))}" r="7" fill="var(--ink)"/>`;
+  $('cen').innerHTML=[['Projeto pequeno',10000],['Projeto médio',20000],['Projeto grande',60000]].map(([n,v])=>{const q=plano(v,ent);return `<tr><td>${n}</td><td>${brl(v)}</td><td>${brl(q.entrada)}</td><td>${brl(q.nosso)}</td><td>${brl(q.abat)}</td></tr>`}).join('');
 }
-['base','pct','cap'].forEach(i=>$(i).addEventListener('input',render));
+['imp','ent','mes'].forEach(i=>$(i).addEventListener('input',render));
 render();
 
 const secs=[...document.querySelectorAll('main>section')],links=[...document.querySelectorAll('#menu a')];
