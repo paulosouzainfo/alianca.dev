@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de empresa — A Aliança</title>
+<meta name="description" content="Conte um pouco sobre a sua empresa. Confirmamos o seu e-mail antes de começar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://alianca.dev/cadastro.html">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root{color-scheme:light;--bg:#f1f4f5;--surface:#fff;--ink:#0d2b33;--mute:#546b72;--line:#d3dde0;--accent:#e4572e;--deep:#0d2b33;--on-deep:#eef6f6;--display:'Archivo',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:40px 20px 80px}
+h1{font-family:var(--display);font-size:2rem;margin:0 0 .3em;line-height:1.15}
+h2{font-family:var(--display);font-size:1.25rem;margin:2em 0 .6em}
+.intro{color:var(--mute);margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}
+label{display:block;font-weight:600;margin:18px 0 4px}
+.ajuda{display:block;font-weight:400;color:var(--mute);font-size:.92rem;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.opcoes label{font-weight:400;margin:6px 0;display:flex;gap:8px;align-items:center}
+.btn{font:600 1rem var(--body);background:var(--accent);color:#fff;border:0;border-radius:6px;padding:12px 20px;cursor:pointer;margin-top:20px}
+.btn:disabled{opacity:.5;cursor:default}
+.secundario{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.erro{color:#a1321a;margin-top:12px;min-height:1.2em}
+.ok{color:#0d5a4a}
+.passo{display:none}
+.passo.ativo{display:block}
+.armadilha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.seguro{font-size:.92rem;color:var(--mute);margin-top:16px}
+a{color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Vamos conversar com calma</h1>
+  <p class="intro">Este espaço é seu. Não existem respostas certas ou erradas: queremos entender o seu momento e o que faria sentido para a sua empresa. Antes de começar, confirmamos o seu e-mail, para que a conversa chegue a quem de fato pediu.</p>
+
+  <!-- Passo 1: e-mail e verificação anti-robô -->
+  <section class="card passo ativo" id="passo-email">
+    <h2>1. Seu e-mail</h2>
+    <p class="ajuda">Enviamos um código de 6 dígitos para confirmar que o endereço é seu. Ele vale por 10 minutos.</p>
+    <form id="form-email" novalidate>
+      <label for="email">E-mail de trabalho ou pessoal</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+      <div class="armadilha" aria-hidden="true"><label>Site <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGzB3ak2nno784_t" data-theme="light" style="margin-top:16px"></div>
+      <button class="btn" type="submit" id="btn-codigo">Enviar código</button>
+      <p class="erro" id="erro-email" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Passo 2: código -->
+  <section class="card passo" id="passo-codigo">
+    <h2>2. Digite o código</h2>
+    <p class="ajuda">Enviamos para <strong id="mostra-email"></strong>. Confira também a pasta de spam.</p>
+    <form id="form-codigo" novalidate>
+      <label for="codigo">Código de 6 dígitos</label>
+      <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+      <button class="btn" type="submit">Confirmar</button>
+      <button class="btn secundario" type="button" id="btn-reenviar">Enviar outro código</button>
+      <p class="erro" id="erro-codigo" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Passo 3: cadastro -->
+  <section class="card passo" id="passo-cadastro">
+    <h2>3. Sobre você</h2>
+    <form id="form-cadastro" novalidate>
+      <label for="nome">Nome completo</label>
+      <span class="ajuda">Como você gosta de ser chamado nesta conversa.</span>
+      <input type="text" id="nome" name="nome" autocomplete="name">
+
+      <label for="cargo">Cargo</label>
+      <span class="ajuda">Um pouco do seu papel na empresa, para entendermos o seu lugar na decisão.</span>
+      <input type="text" id="cargo" name="cargo" required>
+
+      <label for="whatsapp">WhatsApp com DDD</label>
+      <span class="ajuda">Se preferir uma conversa rápida por mensagem, é por aqui. Você decide se e quando.</span>
+      <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel">
+
+      <div class="opcoes">
+        <label>Você é o decisor sobre tecnologia?</label>
+        <span class="ajuda">Se não for, tudo bem: podemos conversar com quem decide junto com você.</span>
+        <label><input type="radio" name="decisor" value="Eu decido" required> Eu decido</label>
+        <label><input type="radio" name="decisor" value="Eu indico, outra pessoa aprova"> Eu indico, outra pessoa aprova</label>
+        <label><input type="radio" name="decisor" value="Outro"> Outro</label>
+      </div>
+
+      <label for="segmento">Segmento da empresa</label>
+      <select id="segmento" name="segmento">
+        <option value="">Escolha uma opção</option>
+        <option>Varejo</option><option>Mercado financeiro</option><option>Marketing online</option><option>Serviços</option><option>Indústria</option><option>Saúde</option><option>Educação</option><option>Outro</option>
+      </select>
+
+      <label for="razao_social">Razão social e nome fantasia</label>
+      <input type="text" id="razao_social" name="razao_social">
+
+      <label for="cnpj">CNPJ (opcional)</label>
+      <span class="ajuda">Só se quiser. Serve para preparar a proposta com os dados certos.</span>
+      <input type="text" id="cnpj" name="cnpj">
+
+      <label for="cidade">Cidade e estado da sede</label>
+      <input type="text" id="cidade" name="cidade">
+
+      <label for="funcionarios">Número de funcionários</label>
+      <select id="funcionarios" name="funcionarios">
+        <option value="">Escolha uma opção</option>
+        <option>1 a 10</option><option>11 a 50</option><option>51 a 200</option><option>Acima de 200</option>
+      </select>
+
+      <label for="faturamento">Faixa de faturamento anual</label>
+      <span class="ajuda">Informação confidencial. Você pode escolher “Prefiro não informar”.</span>
+      <select id="faturamento" name="faturamento">
+        <option value="">Escolha uma opção</option>
+        <option>Até R$ 500 mil</option><option>R$ 500 mil a R$ 2 milhões</option><option>R$ 2 a 10 milhões</option><option>Acima de R$ 10 milhões</option><option>Prefiro não informar</option>
+      </select>
+
+      <h2>O seu momento</h2>
+
+      <label for="processo">Qual processo você gostaria de resolver ou melhorar?</label>
+      <textarea id="processo" name="processo"></textarea>
+
+      <label for="processo_atual">Como esse processo é feito hoje? Quais ferramentas usa?</label>
+      <textarea id="processo_atual" name="processo_atual"></textarea>
+
+      <label for="falhas">O que acontece quando isso dá errado?</label>
+      <span class="ajuda">Sem julgamento: falhas são o ponto de partida mais comum.</span>
+      <textarea id="falhas" name="falhas"></textarea>
+
+      <label for="tentativas">Você já tentou resolver isso antes? O que aconteceu?</label>
+      <textarea id="tentativas" name="tentativas"></textarea>
+
+      <label for="expectativa">O que você espera de uma solução em 6 meses?</label>
+      <textarea id="expectativa" name="expectativa"></textarea>
+
+      <label for="prazo">Qual o prazo desejado para começar?</label>
+      <select id="prazo" name="prazo">
+        <option value="">Escolha uma opção</option>
+        <option>Até 30 dias</option><option>1 a 3 meses</option><option>Acima de 3 meses</option><option>Ainda estou pesquisando</option>
+      </select>
+
+      <div class="opcoes">
+        <label>Você tem orçamento reservado para isso?</label>
+        <label><input type="radio" name="orcamento" value="Sim, para começar agora"> Sim, para começar agora</label>
+        <label><input type="radio" name="orcamento" value="Estou avaliando"> Estou avaliando</label>
+        <label><input type="radio" name="orcamento" value="Não tenho hoje"> Não tenho hoje</label>
+      </div>
+
+      <div class="opcoes">
+        <label>Algum dado do seu processo já existe em sistema ou planilha?</label>
+        <label><input type="checkbox" name="dados_existentes" value="Planilhas"> Planilhas</label>
+        <label><input type="checkbox" name="dados_existentes" value="Sistema próprio"> Sistema próprio</label>
+        <label><input type="checkbox" name="dados_existentes" value="ERP"> ERP</label>
+        <label><input type="checkbox" name="dados_existentes" value="Nada registrado"> Nada registrado</label>
+        <label><input type="checkbox" name="dados_existentes" value="Outro"> Outro</label>
+      </div>
+
+      <h2>Seus dados</h2>
+      <div class="opcoes">
+        <label><input type="checkbox" name="consentimento" value="Concordo" required> Autorizo a A Aliança a tratar os dados que informei para contato e preparação de uma proposta, conforme o <a href="privacidade.html">aviso de privacidade</a>.</label>
+        <label><input type="checkbox" name="contato_autorizado" value="Concordo"> Aceito receber contato por WhatsApp e e-mail sobre este pedido.</label>
+      </div>
+
+      <button class="btn" type="submit" id="btn-enviar">Enviar cadastro</button>
+      <p class="erro" id="erro-cadastro" role="alert"></p>
+      <p class="seguro">Suas respostas são enviadas diretamente para a nossa equipe. Nenhum dado é vendido.</p>
+    </form>
+  </section>
+
+  <!-- Confirmação -->
+  <section class="card passo" id="passo-fim">
+    <h2>Recebemos o seu cadastro com carinho.</h2>
+    <p>Obrigado por confiar em nós. Vamos ler tudo com atenção e responder o quanto antes, para começarmos essa conversa de parceria.</p>
+    <p class="ok"><a href="index.html">Voltar à página inicial</a></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const API = "/api";
+  const $ = (id) => document.getElementById(id);
+  let emailAtual = "";
+  let tokenCadastro = "";
+
+  function mostra(id) {
+    document.querySelectorAll(".passo").forEach((p) => p.classList.toggle("ativo", p.id === id));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function post(caminho, corpo) {
+    const r = await fetch(API + caminho, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corpo) });
+    let j = {};
+    try { j = await r.json(); } catch (_) {}
+    return { status: r.status, dados: j };
+  }
+
+  function turnstileToken() {
+    const campo = document.querySelector('[name="cf-turnstile-response"]');
+    return campo ? campo.value : "";
+  }
+
+  $("form-email").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const email = $("email").value.trim();
+    $("erro-email").textContent = "";
+    if (!email) { $("erro-email").textContent = "Informe o seu e-mail."; return; }
+    const btn = $("btn-codigo");
+    btn.disabled = true;
+    const honeypot = ev.target.querySelector('[name="website"]').value;
+    const { status, dados } = await post("/codigo", { email, turnstile: turnstileToken(), website: honeypot });
+    btn.disabled = false;
+    if (status !== 200) { $("erro-email").textContent = dados.erro || "Não foi possível enviar agora."; if (window.turnstile) turnstile.reset(); return; }
+    emailAtual = email;
+    $("mostra-email").textContent = email;
+    mostra("passo-codigo");
+  });
+
+  $("btn-reenviar").addEventListener("click", async () => {
+    const { status, dados } = await post("/codigo", { email: emailAtual, turnstile: turnstileToken() });
+    $("erro-codigo").textContent = status === 200 ? "Se o e-mail for válido, enviamos um novo código." : (dados.erro || "Aguarde um pouco antes de pedir outro código.");
+  });
+
+  $("form-codigo").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("erro-codigo").textContent = "";
+    const { status, dados } = await post("/confirmar", { email: emailAtual, codigo: $("codigo").value.trim() });
+    if (status !== 200) { $("erro-codigo").textContent = dados.erro || "Não foi possível confirmar."; return; }
+    tokenCadastro = dados.token;
+    mostra("passo-cadastro");
+  });
+
+  $("form-cadastro").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("erro-cadastro").textContent = "";
+    const f = ev.target;
+    const respostas = {};
+    for (const el of f.elements) {
+      if (!el.name || el.type === "submit") continue;
+      if (el.type === "radio") { if (el.checked) respostas[el.name] = el.value; continue; }
+      if (el.type === "checkbox") {
+        if (!el.checked) continue;
+        respostas[el.name] = [...(respostas[el.name] || []), el.value];
+        continue;
+      }
+      if (el.value.trim() !== "") respostas[el.name] = el.value.trim();
+    }
+    const btn = $("btn-enviar");
+    btn.disabled = true;
+    const { status, dados } = await post("/cadastro", { token: tokenCadastro, respostas });
+    btn.disabled = false;
+    if (status === 200) { mostra("passo-fim"); return; }
+    if (status === 401) { $("erro-cadastro").textContent = "Sua confirmação expirou. Recomece pelo e-mail."; return; }
+    $("erro-cadastro").textContent = dados.erro || "Não foi possível enviar agora. Tente de novo.";
+  });
+})();
+</script>
+</body>
+</html>
