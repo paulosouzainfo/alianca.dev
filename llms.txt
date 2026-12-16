@@ -1,0 +1,28 @@
+# A Aliança
+
+> Software com custo que acompanha o seu negócio. A Aliança cria, mantém e licencia a solução digital de empresas. O cliente paga uma entrada, a A Aliança investe o restante com ele, e a mensalidade fica entre um piso e um teto combinados em contrato, calculada sobre um percentual do faturamento.
+
+Informação geral para divulgação. Não é proposta, orçamento nem aconselhamento financeiro. Valores, prazos e condições finais constam apenas no contrato e na proposta de cada empresa.
+
+## Páginas
+
+- [Página inicial](https://alianca.dev/): apresentação, como trabalhamos, simulador de investimento e cadastro.
+- [Perguntas frequentes e regras de cálculo](https://alianca.dev/faq.html): respostas sobre a mensalidade, a entrada, o abatimento, a saída e o software.
+
+## Modelo de cobrança (resumo)
+
+- Piso: R$ 1.000 por mês. Vale quando o percentual do mês fica abaixo desse valor.
+- Percentual: entre 5% e 10% da receita bruta da área atendida, no piloto. Quando a receita não pode ser separada, é combinado um valor fixo.
+- Teto: valor máximo definido em contrato. A mensalidade nunca passa dele. É reajustado anualmente.
+- A mensalidade é separada da implantação.
+
+## Como começa
+
+- Entrada: referência de 40% da implantação, paga na assinatura e negociável.
+- Investimento da A Aliança: o restante, abatido em 12 meses enquanto o cliente permanecer.
+- Compromisso: 90 dias a partir da primeira publicação aceita. A saída pede aviso de 30 dias por escrito.
+
+## Contato
+
+- E-mail: web@alianca.dev
+- Cadastro de empresa: https://docs.google.com/forms/d/e/1FAIpQLSdSKfcQhx-a6O1oFl5BMWiDS3i7zENp2hGnFQh0ydz97soUvA/viewform

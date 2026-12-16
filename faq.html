@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perguntas frequentes — A Aliança</title>
+<meta name="description" content="Perguntas frequentes sobre a mensalidade, a entrada, o abatimento, a saída e o software da A Aliança, com as regras de cálculo do simulador.">
+<link rel="canonical" href="https://alianca.dev/faq.html">
+<link rel="alternate" type="text/markdown" href="https://alianca.dev/llms.txt" title="Resumo para motores de IA">
+<style>
+  body{font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#0d2b33;line-height:1.6;background:#fbfaf6}
+  h1{font-size:1.8rem;margin-bottom:.2em}
+  h2{font-size:1.2rem;margin-top:2em;border-bottom:1px solid #e3ddcc;padding-bottom:.3em}
+  .aviso{background:#fff7e0;border-left:4px solid #b8860b;padding:12px 16px;margin:20px 0}
+  dt{font-weight:600;margin-top:1em}
+  dd{margin:.3em 0 0 0}
+  code{background:#f0ede2;padding:1px 5px;border-radius:4px}
+  a{color:#0d2b33}
+  footer{margin-top:3em;font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<header>
+  <h1>Perguntas frequentes</h1>
+  <p>A Aliança · <a href="https://alianca.dev/">voltar à página inicial</a></p>
+</header>
+
+<p class="aviso"><strong>Informação geral para divulgação.</strong> Esta página não é proposta, orçamento nem aconselhamento financeiro. Valores, prazos e condições finais constam apenas no contrato e na proposta de cada empresa.</p>
+
+<h2>Sobre a mensalidade</h2>
+<dl>
+  <dt>Como a mensalidade é calculada?</dt>
+  <dd>Todo mês, o cliente paga o maior valor entre o piso e o percentual, sem nunca passar do teto. Ou seja: <code>mensalidade = mín(teto, máx(piso, percentual × receita bruta do mês))</code>.</dd>
+
+  <dt>Qual é o piso?</dt>
+  <dd>R$ 1.000 por mês. Ele cobre a operação da solução e vale quando o percentual do mês fica abaixo desse valor.</dd>
+
+  <dt>Qual é o percentual?</dt>
+  <dd>No piloto, entre 5% e 10% da receita bruta da área, canal ou produto atendido, definido pelo tipo de solução, complexidade, manutenção e porte da empresa. A base está descrita em anexo do contrato. Quando não é possível separar essa receita, combinamos um valor fixo.</dd>
+
+  <dt>Qual é o teto?</dt>
+  <dd>É o valor máximo definido em contrato. Quando o percentual passa do teto, o cliente paga apenas o teto. Se o faturamento cair, o percentual volta a valer. O teto é reajustado anualmente e pode ter degraus ligados a marcos de crescimento.</dd>
+
+  <dt>Se eu crescer muito, pago cada vez mais?</dt>
+  <dd>Só até o teto, definido em contrato.</dd>
+
+  <dt>Como prever o valor do mês?</dt>
+  <dd>Ele fica sempre entre o piso e o teto, e é calculado sobre um número que a empresa já apura.</dd>
+
+  <dt>O que está incluído na mensalidade?</dt>
+  <dd>Servidores e monitoramento, backup e atualizações de segurança, suporte básico e manutenção essencial, banco de dados, disco e uso padrão de inteligência artificial.</dd>
+
+  <dt>O que é orçado à parte?</dt>
+  <dd>Novas funcionalidades e customizações, integrações adicionais, suporte com SLA diferenciado e uso de inteligência artificial acima do limite acordado.</dd>
+</dl>
+
+<h2>Sobre como a medição funciona</h2>
+<dl>
+  <dt>O que o cliente envia, e quando?</dt>
+  <dd>A receita bruta do mês na área atendida, em relatório do ERP ou declaração do contador, até o 10º dia útil do mês seguinte.</dd>
+
+  <dt>Como a receita é conferida?</dt>
+  <dd>Por comparação com notas fiscais ou declaração assinada, quando necessário.</dd>
+
+  <dt>E se o relatório atrasar?</dt>
+  <dd>Cobramos pela média dos três últimos meses (antes disso, o teto) e acertamos a diferença quando o relatório chegar.</dd>
+</dl>
+
+<h2>Sobre como começa</h2>
+<dl>
+  <dt>Quanto é a entrada?</dt>
+  <dd>Referência de 40% da implantação, paga na assinatura e negociável. Ela cobre o diagnóstico e a primeira fase.</dd>
+
+  <dt>Como funciona o investimento da A Aliança?</dt>
+  <dd>O restante da implantação é o nosso investimento. Ele é abatido em 12 meses, sem cobrança, enquanto o cliente permanecer.</dd>
+
+  <dt>Qual é o compromisso?</dt>
+  <dd>90 dias a partir da primeira publicação aceita. A saída pede aviso de 30 dias por escrito.</dd>
+
+  <dt>E se a A Aliança não entregar uma fase?</dt>
+  <dd>Temos 15 dias para corrigir. Se a fase não for entregue por falha nossa, o valor dela é devolvido. Fase aceita não é devolvida.</dd>
+
+  <dt>Como as fases são aceitas?</dt>
+  <dd>Cada fase é entregue para teste em 5 dias úteis e registrada em termo de aceite. Sem resposta após um lembrete, a fase é considerada aceita.</dd>
+</dl>
+
+<h2>Regras do simulador de investimento</h2>
+<p>O simulador é um exemplo. Os cálculos seguem estas regras:</p>
+<dl>
+  <dt>Entrada</dt>
+  <dd><code>entrada = implantação × percentual de entrada</code> (referência de 40%, entre 30% e 50%).</dd>
+
+  <dt>Nosso investimento</dt>
+  <dd><code>nosso investimento = implantação − entrada</code>.</dd>
+
+  <dt>Abatimento mensal</dt>
+  <dd><code>abatimento = nosso investimento ÷ 12</code>.</dd>
+
+  <dt>Valor mínimo de início</dt>
+  <dd>O menor valor de implantação em que o abatimento chega a R$ 1.000 por mês: <code>implantação mínima = 12.000 ÷ (1 − percentual de entrada)</code>. Com entrada de 40%, o mínimo é R$ 20.000. Com 30%, R$ 18.000. Com 50%, R$ 24.000.</dd>
+
+  <dt>Quanto falta se a empresa sair no mês <em>m</em></dt>
+  <dd><code>falta = máx(0, nosso investimento − abatimento × m)</code>.</dd>
+</dl>
+<p><strong>Exemplo:</strong> implantação de R$ 20.000, entrada de 40% (R$ 8.000), nosso investimento de R$ 12.000, abatimento de R$ 1.000 por mês. Se a empresa sair no 5º mês de mensalidade, falta pagar R$ 7.000.</p>
+
+<h2>Sobre o software</h2>
+<dl>
+  <dt>A Aliança vira sócia da minha empresa?</dt>
+  <dd>Neste contrato não há sociedade. Se a solução der certo e você quiser levá-la a outras empresas, podemos negociar um novo negócio em conjunto, em contrato separado. Você conversa primeiro conosco por 60 dias, sem obrigação de fechar.</dd>
+
+  <dt>De quem é o software?</dt>
+  <dd>Seus dados, marca e conteúdo são seus. Os componentes reutilizáveis são da A Aliança e ficam licenciados para você. Na saída, os dados são exportados em formato aberto em até 15 dias e nunca são retidos. Exclusividade é negociada à parte.</dd>
+</dl>
+
+<h2>Como começar</h2>
+<p>O primeiro passo é um diagnóstico, uma conversa para entender o problema e simular os números da sua empresa. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdSKfcQhx-a6O1oFl5BMWiDS3i7zENp2hGnFQh0ydz97soUvA/viewform">Cadastrar minha empresa</a> ou escrever para <a href="mailto:web@alianca.dev">web@alianca.dev</a>.</p>
+
+<footer>
+  <p>A Aliança · web@alianca.dev · alianca.dev</p>
+</footer>
+</body>
+</html>
