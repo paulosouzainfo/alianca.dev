@@ -254,7 +254,7 @@ a{color:var(--ink)}
     const { status, dados } = await post("/cadastro", { token: tokenCadastro, respostas });
     btn.disabled = false;
     if (status === 200) { mostra("passo-fim"); return; }
-    if (status === 401) { $("erro-cadastro").textContent = "Sua confirmação expirou. Recomece pelo e-mail."; return; }
+    if (status === 401) { mostra("passo-email"); $("erro-email").textContent = "Sua confirmação expirou. Confirme o e-mail de novo para continuar: suas respostas não se perdem."; return; }
     $("erro-cadastro").textContent = dados.erro || "Não foi possível enviar agora. Tente de novo.";
   });
 })();
