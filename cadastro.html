@@ -31,6 +31,7 @@ textarea{min-height:90px;resize:vertical}
 .passo{display:none}
 .passo.ativo{display:block}
 [hidden]{display:none !important}
+.aviso-rascunho{background:#eef6f6;border-left:4px solid var(--ink);padding:12px 16px;border-radius:6px;margin:0 0 16px;color:var(--ink)}
 .armadilha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .seguro{font-size:.92rem;color:var(--mute);margin-top:16px}
 a{color:var(--ink)}
@@ -72,7 +73,7 @@ a{color:var(--ink)}
   <!-- Passo 3: cadastro -->
   <section class="card passo" id="passo-cadastro">
     <h2>3. Sobre você</h2>
-    <p class="ok" id="status-cadastro" role="status"></p>
+    <p id="status-cadastro" role="status"></p>
     <form id="form-cadastro" novalidate>
       <label for="nome">Nome completo</label>
       <span class="ajuda">Como você gosta de ser chamado nesta conversa.</span>
@@ -248,7 +249,7 @@ a{color:var(--ink)}
     if (rascunhoTok) {
       const r = await post("/rascunho/carregar", { token: tokenCadastro, rascunho: rascunhoTok });
       const st = $("status-cadastro");
-      if (r.status === 200) { preencher($("form-cadastro"), r.dados.respostas || {}); st.className = "ok"; st.textContent = "Continuamos do ponto em que você parou."; }
+      if (r.status === 200) { preencher($("form-cadastro"), r.dados.respostas || {}); st.className = "aviso-rascunho"; st.textContent = "Continuamos do ponto em que você parou. Este é um rascunho salvo: revise e envie quando quiser."; }
       else { st.className = "erro"; st.textContent = "Não encontramos o cadastro salvo. Pode começar de novo."; }
       rascunhoTok = "";
     }
