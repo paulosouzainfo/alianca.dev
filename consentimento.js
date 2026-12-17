@@ -2,7 +2,7 @@
 // Sem escolha, nada externo é carregado. A escolha fica no próprio navegador (localStorage), sem cookies.
 (function () {
   var CHAVE = "alianca-medicao";
-  var GTM = "GTM-KZSTC949";
+  var GTM = "GTM-T2NMZHT5";
 
   function carregarGtm() {
     if (window.__gtmCarregado) return;
